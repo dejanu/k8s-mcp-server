@@ -43,6 +43,7 @@ uv run python k8s_mcp_server_local.py
 
 # launch the STDIO server through MCP Inspector
 mcp-inspector uv run python k8s_mcp_server_local.py
+npx @modelcontextprotocol/inspector --transport stdio --   uv run python k8s_mcp_server_local.py
 
 # run the server HTTP mode
 uv run k8s_mcp_server_http.py 
