@@ -287,7 +287,7 @@ async def check_pod_health(namespace: str = None) -> Sequence[TextContent]:
         if count > 0:
             indicator = "✓" if status in ["Running", "Succeeded"] else "✗"
             result += f"  {indicator} {status}: {count}\n"
-    
+
     # Problem pods
     if problem_pods:
         result += f"\n⚠ Problem Pods ({len(problem_pods)}):\n"
@@ -301,6 +301,16 @@ async def check_pod_health(namespace: str = None) -> Sequence[TextContent]:
                     result += f"    - {issue}\n"
     else:
         result += "\n✓ No problem pods detected\n"
+
+    # Pod listing
+    result += "\nPods:\n"
+    result += "─" * 60 + "\n"
+    for pod in sorted(
+        pods.items,
+        key=lambda p: (p.metadata.namespace or "", p.metadata.name or ""),
+    ):
+        pod_phase = pod.status.phase or "Unknown"
+        result += f"  {pod.metadata.namespace}/{pod.metadata.name}: {pod_phase}\n"
     
     return [TextContent(type="text", text=result)]
 
